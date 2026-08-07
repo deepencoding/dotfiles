@@ -20,5 +20,26 @@
   },
   "skipWorkflowUsageWarning": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "agent": "engineer",
+  "permissions": {
+    "ask": ["Edit", "Write", "NotebookEdit"]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/turn-budget.sh reset", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/turn-budget.sh count", "timeout": 10 }
+        ]
+      }
+    ]
+  }
 }

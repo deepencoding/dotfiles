@@ -42,12 +42,37 @@ committed, or run on a server is `#!/usr/bin/env bash`. The shebang decides
 the interpreter, not your login shell — so fish's non-POSIX syntax never
 bites you in scripts.
 
+## The engineer contract (`claude/`)
+
+You are the engineer; the model is an instrument. It supplies **raw facts** and
+**exact execution** — never framing, observations, approaches, diagnoses or
+decisions, because having it think leaves you not knowing your own work.
+
+`claude/.claude/agents/engineer.md` is the whole contract, stowed to
+`~/.claude/agents/`. Two lists: **Supply** and **Withhold**. Add a bullet to
+loosen or tighten it; edits are live next session and tracked in git. Switch it
+off by deleting `"agent": "engineer"` from the settings file.
+
+`claude/.claude/settings.json` is stowed too, so the activating keys (`agent`,
+`permissions.ask`, the hook wiring) are versioned rather than machine-local.
+**Caveat:** Claude Code writes this file itself when you accept dialogs or use
+`/config`. If it ever writes atomically the symlink is replaced by a real file
+and the repo copy goes stale in silence. Check with
+`ls -l ~/.claude/settings.json` — it must still be a symlink. Edit it at the repo
+path; tools refuse to write through the link.
+
+`claude/.claude/hooks/turn-budget.sh` caps how many lines the model may write
+between two of your messages (default 120 — one variable at the top of the file).
+Past the cap it is told to stop and show the diff. Paired with
+`permissions.ask` on Edit/Write, so nothing lands unseen.
+
 ## Repo layout
 
 ```
 dotfiles/
 ├── Brewfile            # every installed tool, declared
 ├── bootstrap.sh        # fresh machine → working setup
+├── claude/             # engineer contract (agent) + turn-budget hook
 ├── fish/               # shell config, aliases, functions
 ├── ghostty/            # terminal (minimal — Ghostty defaults are good)
 ├── nvim/               # single init.lua, kickstart-style. READ IT.
