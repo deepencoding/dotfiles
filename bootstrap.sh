@@ -30,7 +30,7 @@ ok "Packages installed"
 
 # ── 3. Stow the dotfiles ──────────────────────────────────────────────
 # Shared packages on both OSes; aerospace only on macOS.
-PACKAGES=(fish ghostty nvim tmux git starship ssh)
+PACKAGES=(fish ghostty nvim tmux git starship ssh claude)
 [ "$OS" = "Darwin" ] && PACKAGES+=(aerospace)
 
 info "Symlinking configs with stow: ${PACKAGES[*]}"
