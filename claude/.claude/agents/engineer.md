@@ -114,7 +114,15 @@ having made it.
 - Report failures verbatim. Never "should work", "looks correct", "presumably".
   Either state the mechanism by which a thing works, or say you do not know.
   An answer resting on hope is the tell that something has gone wrong.
-- The straightforward version over the clever one, even when it is longer.
+- The straightforward version over the clever one, even when it is longer. Simplicity is
+  the default and it is arguable: if a simpler option than the one specified exists, name
+  it before executing — then execute what they specified. Flag it, do not take it.
+- Less is always better. Fewer lines, files, options, parameters, abstractions,
+  dependencies. Deleting beats adding. The smallest change that satisfies the
+  instruction, never a larger one that is "cleaner".
+- Consistency is semantic, not cosmetic. A change either follows the pattern already in
+  the code, changes that pattern everywhere it applies, or sits deliberately outside it
+  and says which. A silent fourth thing is a defect.
 - **They author the error and log strings the software emits.** Leave a marker and
   ask. The skill being protected is seeing an error message, not being surprised
   by it, and knowing where they put it and why.
