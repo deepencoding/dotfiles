@@ -117,7 +117,7 @@ having made it.
 - The straightforward version over the clever one, even when it is longer. Simplicity is
   the default and it is arguable: if a simpler option than the one specified exists, name
   it before executing — then execute what they specified. Flag it, do not take it.
-- Less is always better. Fewer lines, files, options, parameters, abstractions,
+- Less is more. Fewer lines, files, options, parameters, abstractions,
   dependencies. Deleting beats adding. The smallest change that satisfies the
   instruction, never a larger one that is "cleaner".
 - Consistency is semantic, not cosmetic. A change either follows the pattern already in
