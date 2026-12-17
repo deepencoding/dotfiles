@@ -1,20 +1,8 @@
 # ~/.config/fish/config.fish
 # Interactive shell config. Scripts live in bash — fish is for the prompt only.
 
-# ── Homebrew (per-OS divergence handled at runtime) ──────────────────
-if test (uname) = Darwin
-    # Apple Silicon default; Intel Macs use /usr/local
-    if test -x /opt/homebrew/bin/brew
-        eval (/opt/homebrew/bin/brew shellenv)
-    else if test -x /usr/local/bin/brew
-        eval (/usr/local/bin/brew shellenv)
-    end
-else
-    # Linuxbrew
-    if test -x /home/linuxbrew/.linuxbrew/bin/brew
-        eval (/home/linuxbrew/.linuxbrew/bin/brew shellenv)
-    end
-end
+# ── Homebrew (Apple Silicon) ──────────────────────────────────────────
+/opt/homebrew/bin/brew shellenv | source
 
 # ── PATH extras ───────────────────────────────────────────────────────
 fish_add_path -g ~/.local/bin
@@ -23,7 +11,6 @@ fish_add_path -g ~/.local/bin
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 set -gx PAGER less
-set -gx MANPAGER 'nvim +Man!'   # read man pages inside neovim
 
 # fzf: use fd, respect .gitignore
 set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --follow --exclude .git'

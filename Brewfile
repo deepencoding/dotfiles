@@ -1,6 +1,5 @@
 # Brewfile — the single source of truth for installed tools.
 # Rebuild any machine with:  brew bundle --file=~/dotfiles/Brewfile
-# Homebrew works on Linux too (Linuxbrew); casks are macOS-only and guarded.
 
 # ── Core ──────────────────────────────────────────────────────────────
 brew "stow"          # dotfile symlink manager
@@ -29,9 +28,6 @@ brew "stylua"        # lua formatter used by conform.nvim
 brew "colima"
 brew "docker"        # CLI only; colima is the runtime
 
-# ── macOS only ────────────────────────────────────────────────────────
-if OS.mac?
-  cask "ghostty"
-  cask "nikitabobko/tap/aerospace"
-  cask "font-jetbrains-mono-nerd-font"
-end
+# ── Apps ──────────────────────────────────────────────────────────────
+cask "ghostty"
+cask "font-jetbrains-mono-nerd-font"

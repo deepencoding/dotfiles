@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # bootstrap.sh — fresh machine → working setup.
-# Bash, not fish: scripts are POSIX-ish and portable, fish is interactive-only.
+# macOS only. Bash, not fish: fish is interactive-only.
 # Idempotent: safe to re-run any time.
 
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OS="$(uname)"
 
 info()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 ok()    { printf '\033[1;32m ✓ \033[0m %s\n' "$*"; }
@@ -15,11 +14,7 @@ ok()    { printf '\033[1;32m ✓ \033[0m %s\n' "$*"; }
 if ! command -v brew >/dev/null 2>&1; then
   info "Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  if [ "$OS" = "Darwin" ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
-  else
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-  fi
+  eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 ok "Homebrew present"
 
@@ -29,9 +24,7 @@ brew bundle --file="$DOTFILES/Brewfile"
 ok "Packages installed"
 
 # ── 3. Stow the dotfiles ──────────────────────────────────────────────
-# Shared packages on both OSes; aerospace only on macOS.
 PACKAGES=(fish ghostty nvim tmux git starship ssh claude)
-[ "$OS" = "Darwin" ] && PACKAGES+=(aerospace)
 
 info "Symlinking configs with stow: ${PACKAGES[*]}"
 cd "$DOTFILES"
@@ -72,8 +65,6 @@ chmod 600 "$HOME/.ssh/config.local"
 echo
 info "Done. Manual steps remaining:"
 echo "  1. Edit ~/.gitconfig.local with your real name/email"
-echo "  2. Open a NEW terminal (Ghostty on macOS) so fish + starship load"
+echo "  2. Open a NEW Ghostty window so fish + starship load"
 echo "  3. First 'nvim' launch installs plugins automatically — let it finish, then :Mason to watch LSPs install"
-[ "$OS" = "Darwin" ] && echo "  4. Launch AeroSpace once from /Applications and grant Accessibility permission"
-[ "$OS" = "Darwin" ] && echo "  5. Quit Rectangle and remove it from Login Items (it will fight AeroSpace)"
-echo "  6. colima start   # when you need containers"
+echo "  4. colima start   # when you need containers"
