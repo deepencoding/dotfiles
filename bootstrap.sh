@@ -45,7 +45,18 @@ if [ "$SHELL" != "$FISH_PATH" ]; then
 fi
 ok "fish is the login shell"
 
-# ── 5. Out-of-repo local files (never committed) ──────────────────────
+# ── 5. macOS: Option+1..4 → Desktop 1..4, keep Spaces in fixed order ──
+# Symbolic hotkeys 118-121 = "Switch to Desktop N"; 524288 = Option.
+for n in 1 2 3 4; do
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add $((117 + n)) \
+    "<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>$((48 + n))</integer><integer>$((17 + n))</integer><integer>524288</integer></array><key>type</key><string>standard</string></dict></dict>"
+done
+defaults write com.apple.dock mru-spaces -bool false
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+killall Dock
+ok "Option+1..4 switches Desktops"
+
+# ── 6. Out-of-repo local files (never committed) ──────────────────────
 touch_if_missing() {
   if [ ! -f "$1" ]; then
     printf '%s\n' "$2" > "$1"
@@ -61,10 +72,11 @@ touch_if_missing "$HOME/.gitconfig.local"          "[user]
 touch_if_missing "$HOME/.ssh/config.local"         "# Machine-specific SSH hosts go here."
 chmod 600 "$HOME/.ssh/config.local"
 
-# ── 6. Post-install notes ─────────────────────────────────────────────
+# ── 7. Post-install notes ─────────────────────────────────────────────
 echo
 info "Done. Manual steps remaining:"
 echo "  1. Edit ~/.gitconfig.local with your real name/email"
 echo "  2. Open a NEW Ghostty window so fish + starship load"
 echo "  3. First 'nvim' launch installs plugins automatically — let it finish, then :Mason to watch LSPs install"
 echo "  4. colima start   # when you need containers"
+echo "  5. Mission Control (Ctrl-Up) → + until 4 desktops; Dock icon right-click → Options → Assign To Desktop N"

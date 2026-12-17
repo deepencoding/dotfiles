@@ -4,7 +4,17 @@ macOS only (Apple Silicon).
 
 **Stack:** fish · Ghostty · Starship · Stow · Brewfile · Neovim · tmux · Colima · lazygit · delta · fzf/rg/fd/zoxide/bat/eza
 
-Windows: macOS built-in tiling (drag to screen edge, or `Fn-Ctrl-arrows`) + Spaces.
+## Windows: one job per layer
+
+| Layer | Owns | Keys |
+|---|---|---|
+| macOS | apps, desktops, snapping | `Cmd-Tab`, `Opt-1..4` desktop, `Fn-Ctrl-arrows` snap |
+| Raycast | launch apps, find files | `Cmd-Space` |
+| Ghostty | terminal tabs + splits | `Cmd-T`, `Cmd-D`, `Cmd-[ ]` |
+| tmux | SSH / remote only, never local | `C-b` |
+| nvim | editing only | `Space ff`, `Space fg` |
+
+Pin apps to desktops: Dock icon right-click → Options → Assign To → Desktop N.
 
 ## Install
 
@@ -50,7 +60,7 @@ dotfiles/
 ├── ghostty/       # terminal
 ├── starship/      # prompt
 ├── nvim/          # single init.lua
-├── tmux/          # optional: SSH / long-running sessions (`t`)
+├── tmux/          # SSH / remote only
 ├── git/           # gitconfig (delta) + global ignore
 ├── ssh/           # ssh config (keys NEVER here)
 └── claude/        # Claude Code settings + CLAUDE.md
