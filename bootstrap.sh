@@ -24,7 +24,7 @@ brew bundle --file="$DOTFILES/Brewfile"
 ok "Packages installed"
 
 # ── 3. Stow the dotfiles ──────────────────────────────────────────────
-PACKAGES=(fish ghostty nvim tmux git starship ssh claude)
+PACKAGES=(fish ghostty nvim tmux git starship ssh claude agents)
 
 info "Symlinking configs with stow: ${PACKAGES[*]}"
 cd "$DOTFILES"

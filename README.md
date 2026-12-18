@@ -63,8 +63,15 @@ dotfiles/
 ├── tmux/          # SSH / remote only
 ├── git/           # gitconfig (delta) + global ignore
 ├── ssh/           # ssh config (keys NEVER here)
-└── claude/        # Claude Code settings + CLAUDE.md
+├── claude/        # Claude Code settings, CLAUDE.md, own skills
+└── agents/        # .skill-lock.json: third-party skills manifest
 ```
+
+## Skills
+
+- **Own, personal:** `claude/.claude/skills/` (stowed with `claude`).
+- **Work:** branch `work`, package `claude-work`. Local only, never pushed (this repo is public). See that branch's README.
+- **Third-party:** not vendored. `~/.agents/.skill-lock.json` records sources; reinstall with `npx skills add <source>`. Copied by hand, not in the lockfile: `impeccable`, `product-designer`, `sentry-cli`.
 
 ## Maintenance
 
