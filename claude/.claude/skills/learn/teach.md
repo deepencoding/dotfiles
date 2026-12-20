@@ -3,12 +3,15 @@
 Target level for each step: it lands as **obviously true**. Given what the learner already holds as
 obviously true, walk one reasoning step at a time until the goal itself is one of those steps.
 
-## 0. Goal
-One question: what do they want to understand, to what depth, and why (use, exam, curiosity)?
-If they gave a source (path/URL/PDF), read it now; teach from it and cite it.
+## 0. Question
+One question: what do they want to understand or do, to what depth, why, and what they'll make
+with it (check `direction.md`; add the topic there if new). Ask for their **Before**: what they
+already think, and a prediction. If they gave a source, read it now; teach from it and cite it.
+**Practical skill** (code, writing, a sport…): plan only the bare minimum to start, then send them
+to do it and come back with what happened. Don't teach what action will teach faster.
 
 ## 1. Probe: find the edge
-- List every prerequisite the goal depends on. Mark what `graph.md` already covers (with ev);
+- List every prerequisite the goal depends on. Mark what `map.md` already covers (with marks);
   confirm those with ≤1 quick question each instead of re-probing.
 - Ask short questions, usually multiple choice (A–D), that binary-search the edge per prerequisite:
   hit → go deeper/harder; miss → go more basic.
@@ -45,5 +48,6 @@ directly only after 2 failed tries, then re-check from another angle later.
 After each step, re-plan if the evidence says the tree is wrong (a hidden gap, or a step they
 already had). Show the tree with a `◀ here` marker every few steps.
 
-Extract every ~5 steps and at the end (see SKILL.md). Offer practice on what was just taught,
-ideally in a later session (spacing beats cramming).
+Extract every ~5 steps. At the end, ask them to write **Next** themselves (3 conclusions,
+3 actions), add review dates (+1d, +3d, +1w, +1m) for their notebook, and ask what they'll make
+with it. Practice belongs in a later session: spacing beats cramming.

@@ -1,16 +1,16 @@
-# Practice: strengthen and broaden recall cues
+# Practice and review: strengthen and broaden recall cues
 
 A new idea only comes to mind in the context it was taught in. Practice exists to make it come to
 mind from many cues. Your job is not to "make problems": it's to **pose demands for recall from
 cues**, adapting until recall *succeeds with effort*.
 
 ## Pick targets
-- User-named topic or ids, or by default: propositions whose latest ev is `✗`/`~`, then the
-  oldest-practised, interleaving topics (mixing beats blocking).
+- User-named topic or ids, or by default: claims due for review (method.md dates), then latest
+  mark `✗`/`~`, then oldest-practised. Interleave topics: mixing beats blocking.
 - A user's own problem file or path → load it and reconstruct it as the problem.
 
 ## Each problem
-- Tag it (in the session log) with the P ids it targets. Don't name those ids or the concepts to
+- Tag it (in the session log) with the claim ids it targets. Don't name those ids or the concepts to
   the learner: picking the right idea *is* the practice.
 - Learner submits thinking in chunks. Infer from the thinking whether they solved it; no polished
   final answer is required.
@@ -19,15 +19,20 @@ cues**, adapting until recall *succeeds with effort*.
   2. the cue: which situation feature matters and why
   3. the first move only
   Full solution only on `show`.
-- Log ev for every targeted P: `✓` unaided · `~` needed hints · `✗` didn't get there. Update
-  `graph.md`, and `learner.md` if a misconception showed up.
+- Mark every targeted claim: `✓` unaided · `~` needed hints · `✗` didn't get there. Update
+  `map.md`, and `learner.md` if a misconception showed up.
 
 ## Adapt difficulty (two knobs)
-- **Ideas combined:** 1 proposition → a chain → several chains across topics.
+- **Ideas combined:** 1 claim → an arrow (claims that lead to another) → arrows across topics.
 - **Cue familiarity:** same surface as taught → changed numbers/names → disguised in a new
   domain → no cue at all (open problem).
 
 Two clean `✓` in a row → turn one knob up. A `✗` → turn one down, and next target the specific
 gap the thinking revealed. Aim for real effort with progress, not ease and not a wall.
 
-End of session: a 3-line summary (strong, shaky, next target) in the session file.
+## Review (method.md's review, run by you)
+`review`: name a topic, nothing else. They rebuild its claims and arrows from memory, you compare
+with `map.md`, they mark each claim. Then one "use it somewhere new" problem on the weakest claim.
+
+End of session: a 3-line summary (strong, shaky, next target) in the session file, plus next
+review dates.
