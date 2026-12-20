@@ -19,3 +19,9 @@
 ## Plans
 
 - At the end of each plan, give me a list of unresolved questions to answer, if any. Make the questions extremely concise. Sacrifice grammar for the sake of concision.
+
+## Git worktrees
+
+- Parallel work: `git worktree`, never `cp -r`. Convention: sibling folder `<repo>-wt/<branch-slug>/`.
+- Same branch cannot be checked out in two worktrees.
+- Keep base checkouts on the default branch: anchor for new branches, diffs, quick greps. Don't commit there.
